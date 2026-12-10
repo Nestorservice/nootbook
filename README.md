@@ -1,62 +1,26 @@
-# 📓 Application de Notes
+# Nootbook
 
-Bienvenue dans l'Application de Notes ! Il s'agit d'une application simple, intuitive et moderne construite avec **React**. Elle permet de gérer efficacement vos notes grâce à des fonctionnalités complètes comme l'ajout, l'affichage, la modification, la suppression et la consultation détaillée de chaque note.
+Application web de prise de notes. Elle permet de créer, consulter, modifier et supprimer des notes dans le navigateur. Les notes sont stockées localement : aucune synchronisation entre appareils n'est annoncée.
 
----
+## Démarrage local
 
-## 🛠 Fonctionnalités
-
-- **➕ Ajouter une note** : Créez facilement de nouvelles notes avec un titre et un contenu.
-- **📋 Afficher toutes les notes** : Visualisez toutes vos notes directement sur la page d'accueil.
-- **👁️ Voir une note en détail** : Cliquez sur une note pour consulter son contenu complet dans une page dédiée.
-- **📝 Modifier une note** : Mettez à jour le contenu d'une note existante à tout moment.
-- **🗑️ Supprimer une note** : Supprimez les notes dont vous n’avez plus besoin.
-- **🕒 Date de création** : Chaque note affiche la date et l’heure de sa création.
-- **🌐 Navigation entre les pages** : Utilisez React Router DOM pour naviguer facilement entre les pages (Accueil, Voir, Éditer).
-- **💾 Sauvegarde locale (Local Storage)** : Vos notes sont enregistrées automatiquement dans le stockage local de votre navigateur, ce qui vous permet de les retrouver même après avoir fermé l’application.
-- **📦 Architecture modulaire** : Utilisation du `Context API` pour une gestion centralisée et propre des données.
-
----
-
-## 🔧 Installation
-
-Pour commencer, clonez le dépôt et installez les dépendances nécessaires :
+Avec Node.js et npm :
 
 ```bash
 git clone https://github.com/Nestorservice/nootbook.git
-cd Notes-app
+cd nootbook
 npm install
-🚀 Utilisation
-Lancez le serveur de développement :
-
 npm start
-Ouvrez votre navigateur et accédez à l’adresse suivante :
+```
 
-http://localhost:3000
+Ouvrir l'adresse affichée par le terminal, généralement `http://localhost:3000`. Le manifeste fournit aussi `npm run build` et `npm test`.
 
-🧠 Structure du Projet
-Home.jsx : Page d'accueil affichant toutes les notes
+## Organisation
 
-AddNote.jsx : Composant pour ajouter une nouvelle note
+- [`src/App.js`](src/App.js) : navigation React Router.
+- [`src/components/Home.jsx`](src/components/Home.jsx) : liste des notes.
+- [`src/components/Editor.jsx`](src/components/Editor.jsx) : édition.
+- [`src/components/ViewNote.jsx`](src/components/ViewNote.jsx) : consultation.
+- [`src/components/NotesContext.jsx`](src/components/NotesContext.jsx) : état partagé.
 
-EditNote.jsx : Composant pour modifier une note existante
-
-ViewNote.jsx : Page pour afficher le détail complet d'une note (avec date)
-
-NotesContext.jsx : Contexte global pour gérer toutes les notes
-
-localStorage : Persistance des données dans le navigateur
-
-🧩 Personnalisation
-Tu peux personnaliser librement l’application selon tes besoins :
-
-Ajouter une recherche par mot-clé
-
-Filtrer ou trier les notes par date
-
-Ajouter des catégories ou des tags
-
-Améliorer le design avec des animations ou une interface responsive
-
-📚 Documentation
-Consulte l’article Medium pour un tutoriel détaillé incluant l’utilisation de hooks personnalisés et la personnalisation de l’interface.
+Les données sont propres au stockage du navigateur utilisé. Effacer les données du site efface aussi les notes de ce navigateur.
